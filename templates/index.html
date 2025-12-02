@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Wawalu{% endblock %}
+
+{% block extra_css %}
+<style>
+  body { margin-top: 80px; }
+  .hero-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  .card-hover:hover {
+    transform: translateY(-8px);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero section with gradient background and welcome text -->
+<section class="relative w-full h-96 flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 opacity-90"></div>
+  <div class="absolute inset-0" style="background-image: url('/static/image/galery/imagen1.jpg'); background-size: cover; background-position: center; opacity: 0.8;"></div>
+  
+  <div class="relative z-10 text-center text-white px-4">
+    <h1 class="text-5xl font-bold mb-4">Bienvenido</h1>
+    <p class="text-xl mb-6 max-w-2xl mx-auto">Plataforma educativa para acompañar el aprendizaje de tus estudiantes</p>
+    <div class="flex gap-4 justify-center flex-wrap">
+      <a href="{{ url_for('contact') }}" class="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-gray-100 transition">Registrate</a>
+      <a href="{{ url_for('about') }}" class="inline-flex items-center gap-2 border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition">Saber Más</a>
+    </div>
+  </div>
+</section>
+
+<!-- Content below the image: professional, minimalist layout -->
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div class="lg:col-span-2">
+        <p class="text-lg text-gray-600 mb-6 max-w-2xl">Una plataforma pensada para acompañar el aprendizaje: seguimiento de progreso, comunicación directa con docentes y reportes que facilitan la toma de decisiones.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+          <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+            <p class="text-2xl font-semibold text-blue-600">98%</p>
+            <p class="text-sm text-gray-500">Satisfacción de usuarios</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+            <p class="text-2xl font-semibold text-blue-600">+1k</p>
+            <p class="text-sm text-gray-500">Estudiantes activos</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+            <p class="text-2xl font-semibold text-blue-600">24/7</p>
+            <p class="text-sm text-gray-500">Soporte y acceso</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex gap-4">
+          <a href="{{ url_for('contact') }}" class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-lg shadow hover:bg-blue-700">Registrate</a>
+          <a href="{{ url_for('about') }}" class="inline-flex items-center gap-2 border border-gray-200 text-gray-700 px-5 py-3 rounded-lg hover:bg-gray-50">Conócenos</a>
+        </div>
+      </div>
+
+      <aside class="hidden lg:block">
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+          <h3 class="text-lg font-semibold mb-2">Características</h3>
+          <ul class="text-gray-600 space-y-2">
+            <li class="flex items-start gap-2"><span class="text-blue-600">•</span> Panel intuitivo</li>
+            <li class="flex items-start gap-2"><span class="text-blue-600">•</span> Reportes detallados</li>
+            <li class="flex items-start gap-2"><span class="text-blue-600">•</span> Comunicaciones seguras</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

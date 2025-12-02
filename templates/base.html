@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}IES VALLE GRANDE{% endblock %}</title>
+
+    <!-- Tailwind CSS (Play CDN for development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Local overrides -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  </head>
+  <body class="antialiased bg-gray-50 text-gray-900">
+    <header class="bg-white shadow">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center h-16 justify-between">
+          <!-- Left: logo -->
+          <div class="flex-shrink-0">
+            <a href="{{ url_for('index') }}" class="text-xl font-extrabold text-blue-600">VG</a>
+          </div>
+
+          <!-- Center: nav (centered on desktop) -->
+          <div class="absolute left-1/2 transform -translate-x-1/2 hidden sm:block">
+            <nav class="flex space-x-8">
+              <a href="{{ url_for('index') }}" class="inline-flex items-center px-1 pt-1 border-b-2 {% if request.endpoint == 'index' %}border-blue-600 text-blue-600{% else %}border-transparent text-gray-700 hover:text-blue-600 hover:border-blue-200{% endif %} text-sm font-medium">Inicio</a>
+              <a href="{{ url_for('about') }}" class="inline-flex items-center px-1 pt-1 border-b-2 {% if request.endpoint == 'about' %}border-blue-600 text-blue-600{% else %}border-transparent text-gray-700 hover:text-blue-600 hover:border-blue-200{% endif %} text-sm font-medium">Nosotros</a>
+              <a href="{{ url_for('contact') }}" class="inline-flex items-center px-1 pt-1 border-b-2 {% if request.endpoint == 'contact' %}border-blue-600 text-blue-600{% else %}border-transparent text-gray-700 hover:text-blue-600 hover:border-blue-200{% endif %} text-sm font-medium">Registrate</a>
+            </nav>
+          </div>
+
+          <!-- Right: desktop login button + mobile menu button -->
+          <div class="hidden sm:flex items-center gap-4">
+          </div>
+          <div class="flex items-center sm:hidden">
+            <button id="mobile-menu-button" aria-expanded="false" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
+              <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                <path class="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu, show/hide with JS -->
+      <div id="mobile-menu" class="sm:hidden hidden">
+        <div class="pt-2 pb-3 space-y-1">
+          <a href="{{ url_for('index') }}" class="block pl-3 pr-4 py-2 border-l-4 {% if request.endpoint == 'index' %}border-blue-600 bg-blue-50 text-blue-700{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:border-gray-300{% endif %} text-base font-medium">Inicio</a>
+          <a href="{{ url_for('about') }}" class="block pl-3 pr-4 py-2 border-l-4 {% if request.endpoint == 'about' %}border-blue-600 bg-blue-50 text-blue-700{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:border-gray-300{% endif %} text-base font-medium">Nosotros</a>
+          <a href="{{ url_for('contact') }}" class="block pl-3 pr-4 py-2 border-l-4 {% if request.endpoint == 'contact' %}border-blue-600 bg-blue-50 text-blue-700{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:border-gray-300{% endif %} text-base font-medium">Registrate</a>
+              
+        </div>
+      </div>
+    </header>
+
+    {% block content %}{% endblock %}
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <a href="{{ url_for('index') }}" class="text-lg font-bold text-blue-600">IES VALLE GRANDE</a>
+            <p class="text-sm text-gray-600">&middot; Educación y soporte</p>
+          </div>
+            <div class="flex items-center gap-6">
+            <nav class="flex gap-4">
+              <a href="{{ url_for('index') }}" class="text-sm text-gray-600 hover:text-blue-600">Inicio</a>
+              <a href="{{ url_for('about') }}" class="text-sm text-gray-600 hover:text-blue-600">Nosotros</a>
+              <a href="{{ url_for('contact') }}" class="text-sm text-gray-600 hover:text-blue-600">Registrar</a>
+             
+            </nav>
+            <p class="text-sm text-gray-500">© {{ current_year }} PG </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      (function(){
+        var btn = document.getElementById('mobile-menu-button');
+        var menu = document.getElementById('mobile-menu');
+        if(!btn) return;
+        btn.addEventListener('click', function(){
+          if(menu.classList.contains('hidden')){
+            menu.classList.remove('hidden');
+          } else {
+            menu.classList.add('hidden');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
